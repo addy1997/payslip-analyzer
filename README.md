@@ -173,3 +173,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Support
 
 For support, please open an issue on the GitHub repository.
+=======
+# payslip-analyzer
+>>>>>>> f579ce6e50cdd70cb8c38cf7e4616b7fa52f995c
