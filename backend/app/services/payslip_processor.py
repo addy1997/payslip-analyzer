@@ -8,21 +8,206 @@ from datetime import datetime
 import os
 from typing import Dict, Any, Optional
 import magic
+from PIL import Image
+from flask import current_app
+
+# Import new LLM services
+from .llm_extractor import create_llm_extractor
+from .pdf_converter import PDFImageConverter
 
 def extract_text_from_file(filepath: str) -> str:
-    """Extract text from a file (PDF or image) using OCR."""
+    """Extract text from a file (PDF or image) using LLM first, then OCR as fallback."""
+    logger = logging.getLogger(__name__)
     mime = magic.Magic(mime=True)
     file_type = mime.from_file(filepath)
-    
+    logger.info(f"Detected file type for '{os.path.basename(filepath)}': {file_type}")
+
     try:
         if file_type == 'application/pdf':
+            logger.info("Dispatching to PDF extractor (LLM primary, OCR fallback)...")
+
+            # Try LLM extraction first if enabled
+            if current_app.config.get('ENABLE_LLM_EXTRACTION', False):
+                try:
+                    llm_result = extract_with_llm(filepath)
+                    if llm_result:
+                        # Convert LLM result to text format for compatibility
+                        return format_llm_result_as_text(llm_result)
+                except Exception as e:
+                    logger.warning(f"LLM extraction failed: {str(e)}, falling back to OCR")
+
+            # Fallback to OCR-based extraction
             return extract_text_from_pdf(filepath)
-        elif file_type.startswith('image/'):
+
+        elif isinstance(file_type, str) and file_type.startswith('image/'):
+            logger.info("Dispatching to image extractor (LLM primary, OCR fallback)...")
+
+            # Try LLM extraction first if enabled
+            if current_app.config.get('ENABLE_LLM_EXTRACTION', False):
+                try:
+                    llm_result = extract_with_llm(filepath)
+                    if llm_result:
+                        return format_llm_result_as_text(llm_result)
+                except Exception as e:
+                    logger.warning(f"LLM extraction failed: {str(e)}, falling back to OCR")
+
+            # Fallback to OCR
             return extract_text_from_image(filepath)
+
         else:
-            raise ValueError(f"Unsupported file type: {file_type}")
+            logger.warning(f"Unrecognized MIME '{file_type}', attempting PDF first then OCR as fallback")
+            # Try PDF first; if it fails, try OCR path
+            try:
+                if current_app.config.get('ENABLE_LLM_EXTRACTION', False):
+                    llm_result = extract_with_llm(filepath)
+                    if llm_result:
+                        return format_llm_result_as_text(llm_result)
+                return extract_text_from_pdf(filepath)
+            except Exception:
+                return extract_text_from_image(filepath)
     except Exception as e:
+        logger.error(f"Error extracting text: {e}", exc_info=True)
         raise Exception(f"Error extracting text: {str(e)}")
+
+def extract_with_llm(filepath: str) -> Optional[Dict[str, Any]]:
+    """Extract payslip data using LLM"""
+    logger = logging.getLogger(__name__)
+
+    try:
+        # Create LLM extractor
+        llm_extractor = create_llm_extractor(
+            api_key=current_app.config.get('OPENAI_API_KEY', ''),
+            model=current_app.config.get('OPENAI_MODEL', 'gpt-4o-mini')
+        )
+
+        if not llm_extractor:
+            raise Exception("LLM extractor not available")
+
+        # Convert PDF to images if needed
+        if filepath.lower().endswith('.pdf'):
+            converter = PDFImageConverter()
+            image_paths = converter.convert_pdf_to_images(filepath, max_pages=3)
+
+            if not image_paths:
+                raise Exception("Failed to convert PDF to images")
+
+            # Use first page for extraction (most payslips have main info on first page)
+            image_path = image_paths[0]
+            logger.info(f"Using PDF page 1 for LLM extraction: {os.path.basename(image_path)}")
+        else:
+            # Direct image file
+            image_path = filepath
+            logger.info(f"Using image file for LLM extraction: {os.path.basename(image_path)}")
+
+        # Extract with LLM
+        extracted_data = llm_extractor.extract_with_llm(image_path)
+        logger.info(f"LLM extraction successful, extracted {len(extracted_data)} fields")
+
+        return extracted_data
+
+    except Exception as e:
+        logger.error(f"LLM extraction failed: {str(e)}")
+        raise
+
+def format_llm_result_as_text(llm_result: Dict[str, Any]) -> str:
+    """Convert LLM extraction result to text format for compatibility with existing parsing"""
+    logger = logging.getLogger(__name__)
+
+    try:
+        lines = []
+
+        # Add extracted fields as text lines
+        for key, value in llm_result.items():
+            if value is not None:
+                if isinstance(value, list):
+                    # Handle arrays (earnings/deductions)
+                    for item in value:
+                        if isinstance(item, dict):
+                            desc = item.get('description', '')
+                            amt = item.get('amount', '')
+                            lines.append(f"{desc}: {amt}")
+                else:
+                    lines.append(f"{key.replace('_', ' ').title()}: {value}")
+
+        # Add earnings breakdown
+        if llm_result.get('earnings_items'):
+            lines.append("Earnings Breakdown:")
+            for item in llm_result['earnings_items']:
+                lines.append(f"  {item.get('description', '')}: {item.get('amount', '')}")
+
+        # Add deductions breakdown
+        if llm_result.get('deduction_items'):
+            lines.append("Deductions Breakdown:")
+            for item in llm_result['deduction_items']:
+                lines.append(f"  {item.get('description', '')}: {item.get('amount', '')}")
+
+        result_text = "\n".join(lines)
+        logger.info(f"Formatted LLM result to {len(result_text)} characters of text")
+        return result_text
+
+    except Exception as e:
+        logger.error(f"Failed to format LLM result: {str(e)}")
+        raise Exception(f"Failed to format LLM result: {str(e)}")
+
+def parse_llm_result(llm_result: Dict[str, Any]) -> Dict[str, Any]:
+    """Parse LLM extraction result directly into payslip format"""
+    logger = logging.getLogger(__name__)
+
+    try:
+        # Convert LLM result to the format expected by the rest of the system
+        parsed_data = {
+            'employee_name': llm_result.get('employee_name'),
+            'employee_id': llm_result.get('employee_id'),
+            'employer_name': llm_result.get('employer_name'),
+            'pay_date': llm_result.get('pay_date'),
+            'pay_period': llm_result.get('pay_period'),
+            'basic_salary': llm_result.get('basic_salary'),
+            'gross_pay': llm_result.get('gross_pay'),
+            'net_pay': llm_result.get('net_pay'),
+            'tax_code': llm_result.get('tax_code'),
+            'tax_amount': llm_result.get('tax_amount'),
+            'national_insurance': llm_result.get('national_insurance'),
+            'pension_contributions': llm_result.get('pension_contributions'),
+            'total_deductions': llm_result.get('total_deductions'),
+            'ni_letter': llm_result.get('ni_letter'),
+            # Year-to-date fields
+            'ytd_gross_earnings': llm_result.get('ytd_gross_earnings'),
+            'ytd_taxable_pay': llm_result.get('ytd_taxable_pay'),
+            'ytd_income_tax': llm_result.get('ytd_income_tax'),
+            'ytd_employee_ni': llm_result.get('ytd_employee_ni'),
+            # Store LLM result for debugging
+            'llm_extraction': llm_result,
+            'extraction_method': 'llm'
+        }
+
+        logger.info(f"Parsed LLM result into {len([k for k, v in parsed_data.items() if v is not None])} fields")
+
+        # Calculate tax percentage if possible
+        if parsed_data['gross_pay'] and parsed_data['tax_amount'] and parsed_data['gross_pay'] > 0:
+            parsed_data['tax_percentage'] = (parsed_data['tax_amount'] / parsed_data['gross_pay']) * 100
+
+        # Track net source as computed if missing
+        if parsed_data.get('net_pay') is None and parsed_data.get('gross_pay'):
+            base = parsed_data.get('gross_pay')
+            total_deductions = parsed_data.get('total_deductions')
+            if total_deductions is not None:
+                parsed_data['net_pay'] = max(0.0, base - total_deductions)
+                parsed_data['net_source'] = 'computed_total_deductions'
+            else:
+                deductions_sum = 0.0
+                for key in ['tax_amount', 'national_insurance', 'pension_contributions']:
+                    val = parsed_data.get(key)
+                    if isinstance(val, (int, float)):
+                        deductions_sum += val
+                if deductions_sum > 0.0:
+                    parsed_data['net_pay'] = max(0.0, base - deductions_sum)
+                    parsed_data['net_source'] = 'computed_component_sum'
+
+        return parsed_data
+
+    except Exception as e:
+        logger.error(f"Failed to parse LLM result: {str(e)}")
+        raise Exception(f"Failed to parse LLM result: {str(e)}")
 
 def parse_pdf_tables(pdf_path: str) -> Dict[str, Any]:
     """Use pdfplumber to extract tabular earnings/deductions and totals.
@@ -144,22 +329,31 @@ def extract_text_from_pdf(pdf_path: str) -> str:
         miner_text = pdf_extract_text(pdf_path) or ""
         if miner_text and miner_text.strip():
             logger.info("pdfminer extracted %d characters", len(miner_text))
-            return miner_text
+            # If miner extracted only a tiny amount (e.g., headers), still try OCR
+            if len(miner_text.strip()) >= 100:
+                return miner_text
+            else:
+                logger.info("Text layer seems minimal; will attempt OCR fallback for better coverage")
 
         # 3) Fallback to OCR if no text was found
         pages = convert_from_path(pdf_path, dpi=300)
         ocr_text = ""
+        # Use tesseract config optimized for block text
+        tesseract_config = "--oem 1 --psm 6"
         for page in pages:
-            ocr_text += pytesseract.image_to_string(page) + "\n"
+            ocr_text += pytesseract.image_to_string(page, config=tesseract_config) + "\n"
         logger.info("OCR extracted %d characters", len(ocr_text))
         return ocr_text
     except Exception as e:
         raise Exception(f"Error processing PDF: {str(e)}")
 
 def extract_text_from_image(image_path: str) -> str:
-    """Extract text from an image file."""
+    """Extract text from an image file using PIL and Tesseract with sensible defaults."""
     try:
-        return pytesseract.image_to_string(image_path)
+        img = Image.open(image_path)
+        tesseract_config = "--oem 1 --psm 6"
+        text = pytesseract.image_to_string(img, config=tesseract_config)
+        return text
     except Exception as e:
         raise Exception(f"Error processing image: {str(e)}")
 
@@ -452,6 +646,15 @@ def build_structured_sections(parsed: Dict[str, Any], table_info: Optional[Dict[
         'Pay Grade': parsed.get('pay_grade'),
         'Tax Basis': parsed.get('tax_basis'),
     }
+    # Frontend expected map
+    sections['employee_details'] = {
+        'Name': parsed.get('employee_name'),
+        'Employee ID': parsed.get('employee_id'),
+        'National Insurance No.': parsed.get('national_insurance_no'),
+        'NI Letter': parsed.get('ni_letter'),
+        'Pay Grade': parsed.get('pay_grade'),
+        'Tax Basis': parsed.get('tax_basis'),
+    }
 
     # Employer details
     sections['Employer Details'] = {
@@ -463,6 +666,14 @@ def build_structured_sections(parsed: Dict[str, Any], table_info: Optional[Dict[
 
     # Payroll details
     sections['Payroll Details'] = {
+        'Pay Group': parsed.get('pay_group'),
+        'Pay Period': parsed.get('pay_period'),
+        'Payslip Date': format_date_dd_mmm_yy(parsed.get('payslip_date') or parsed.get('pay_date')),
+        'Tax Code': parsed.get('tax_code'),
+        'Rate Current': format_currency_gbp(parsed.get('rate_current')),
+    }
+    # Frontend expected map
+    sections['payment_details'] = {
         'Pay Group': parsed.get('pay_group'),
         'Pay Period': parsed.get('pay_period'),
         'Payslip Date': format_date_dd_mmm_yy(parsed.get('payslip_date') or parsed.get('pay_date')),
@@ -482,20 +693,47 @@ def build_structured_sections(parsed: Dict[str, Any], table_info: Optional[Dict[
         'Net Source': parsed.get('net_source'),
         'Effective Tax Rate (%)': round(parsed.get('tax_percentage'), 2) if parsed.get('tax_percentage') is not None else None,
     }
+    # Frontend expected summary
+    sections['payment_summary'] = {
+        'Total Pay': format_currency_gbp(parsed.get('total_pay')),
+        'Gross Pay': format_currency_gbp(parsed.get('gross_pay')),
+        'Tax Amount': format_currency_gbp(parsed.get('tax_amount')),
+        'National Insurance': format_currency_gbp(parsed.get('national_insurance')),
+        'Total Deductions': format_currency_gbp(parsed.get('total_deductions')),
+        'Net Pay': format_currency_gbp(parsed.get('net_pay')),
+        'Effective Tax Rate (%)': round(parsed.get('tax_percentage'), 2) if parsed.get('tax_percentage') is not None else None,
+    }
 
     # Gross earnings breakdown (table)
     earnings_items = []
+    earnings_numeric_list = []
     if table_info and table_info.get('earnings_items'):
         for it in table_info['earnings_items']:
             earnings_items.append({'Description': it.get('description'), 'Amount': format_currency_gbp(it.get('amount'))})
+            # For frontend charts (expects numeric amount)
+            try:
+                amt = float(it.get('amount')) if it.get('amount') is not None else None
+            except Exception:
+                amt = None
+            if amt is not None:
+                earnings_numeric_list.append({'description': it.get('description'), 'amount': amt})
     sections['Gross Earnings (Breakdown)'] = earnings_items
+    sections['earnings'] = earnings_numeric_list
 
     # Deductions breakdown (table)
     deduction_items = []
+    deductions_numeric_list = []
     if table_info and table_info.get('deduction_items'):
         for it in table_info['deduction_items']:
             deduction_items.append({'Description': it.get('description'), 'Amount': format_currency_gbp(it.get('amount'))})
+            try:
+                amt = float(it.get('amount')) if it.get('amount') is not None else None
+            except Exception:
+                amt = None
+            if amt is not None:
+                deductions_numeric_list.append({'description': it.get('description'), 'amount': amt})
     sections['Deductions (Breakdown)'] = deduction_items
+    sections['deductions'] = deductions_numeric_list
 
     # Cumulative (YTD)
     sections['Cumulative (Year-to-Date)'] = {
@@ -518,54 +756,89 @@ def process_payslip(filepath: str) -> Dict[str, Any]:
     """Process a payslip file and return structured data."""
     import logging
     import traceback
-    
+
     logging.basicConfig(level=logging.INFO)
     logger = logging.getLogger(__name__)
-    
+
     table_info = {'earnings_items': [], 'deduction_items': []}
-    
+
     try:
         logger.info(f"Processing file: {filepath}")
-        
+
         # Check if file exists
         if not os.path.exists(filepath):
             raise FileNotFoundError(f"File not found: {filepath}")
-            
+
         # Check file size
         file_size = os.path.getsize(filepath)
         if file_size == 0:
             raise ValueError("File is empty")
         if file_size > 10 * 1024 * 1024:  # 10MB limit
             raise ValueError("File size exceeds maximum limit of 10MB")
-        
-        # Extract text from the file
-        logger.info("Extracting text from file...")
-        text = extract_text_from_file(filepath)
-        logger.info(f"Extracted {len(text)} characters")
-        
-        if not text or not text.strip():
-            raise ValueError("No text could be extracted from the document")
-            
-        # Log first 200 chars for debugging
-        logger.debug(f"Extracted text sample: {text[:200]}...")
 
-        # Parse the extracted text
-        logger.info("Parsing payslip data...")
-        parsed_data = parse_payslip(text)
-        logger.info("Finished parsing payslip data")
+        # Check if LLM extraction is enabled and available
+        use_llm = current_app.config.get('ENABLE_LLM_EXTRACTION', False) and current_app.config.get('OPENAI_API_KEY')
 
-        # Enrich with pdf table info for PDFs
-        if filepath.lower().endswith('.pdf'):
+        if use_llm:
+            try:
+                logger.info("Attempting LLM extraction...")
+                llm_result = extract_with_llm(filepath)
+                if llm_result:
+                    logger.info("LLM extraction successful, parsing results...")
+                    parsed_data = parse_llm_result(llm_result)
+
+                    # Convert earnings/deductions from LLM result to table_info format for sections
+                    if llm_result.get('earnings_items'):
+                        table_info['earnings_items'] = [
+                            {'description': item.get('description'), 'amount': item.get('amount')}
+                            for item in llm_result['earnings_items']
+                            if item.get('amount') is not None
+                        ]
+
+                    if llm_result.get('deduction_items'):
+                        table_info['deduction_items'] = [
+                            {'description': item.get('description'), 'amount': item.get('amount')}
+                            for item in llm_result['deduction_items']
+                            if item.get('amount') is not None
+                        ]
+
+                    # Skip text-based extraction since we have LLM results
+                    text = ""
+                else:
+                    raise Exception("LLM extraction returned empty result")
+            except Exception as e:
+                logger.warning(f"LLM extraction failed: {str(e)}, falling back to OCR")
+                use_llm = False
+
+        if not use_llm:
+            # Use traditional OCR-based extraction
+            logger.info("Using OCR-based extraction...")
+            text = extract_text_from_file(filepath)
+            logger.info(f"Extracted {len(text)} characters")
+
+            if not text or not text.strip():
+                raise ValueError("No text could be extracted from the document")
+
+            # Log first 200 chars for verification at INFO level
+            logger.info(f"Extracted text sample (first 200 chars): {text[:200]}...")
+
+            # Parse the extracted text
+            logger.info("Parsing payslip data...")
+            parsed_data = parse_payslip(text)
+            logger.info("Finished parsing payslip data")
+
+        # Enrich with pdf table info for PDFs (only if not using LLM)
+        if filepath.lower().endswith('.pdf') and not use_llm:
             logger.info("Processing PDF tables...")
             try:
                 table_info = parse_pdf_tables(filepath)
                 logger.info(f"Found {len(table_info.get('earnings_items', []))} earnings items and {len(table_info.get('deduction_items', []))} deduction items")
-                
+
                 # Populate totals if missing
                 if parsed_data.get('total_pay') is None and table_info.get('total_pay') is not None:
                     parsed_data['total_pay'] = table_info['total_pay']
                     logger.info(f"Set total_pay from table: {parsed_data['total_pay']}")
-                    
+
                 if parsed_data.get('total_deductions') is None and table_info.get('total_deductions') is not None:
                     parsed_data['total_deductions'] = table_info['total_deductions']
                     logger.info(f"Set total_deductions from table: {parsed_data['total_deductions']}")
@@ -579,7 +852,7 @@ def process_payslip(filepath: str) -> Dict[str, Any]:
                 if parsed_data.get('total_deductions') is None and table_info.get('deduction_items'):
                     parsed_data['total_deductions'] = sum(item['amount'] for item in table_info['deduction_items'] if item['amount'] >= 0)
                     logger.info(f"Calculated total_deductions: {parsed_data['total_deductions']}")
-                    
+
             except Exception as e:
                 logger.error(f"Error processing PDF tables: {str(e)}\n{traceback.format_exc()}")
                 # Continue with the rest of the processing even if table parsing fails
@@ -601,25 +874,26 @@ def process_payslip(filepath: str) -> Dict[str, Any]:
 
         # Build structured sections with formatted values
         logger.info("Building structured sections...")
-        sections = build_structured_sections(parsed_data, table_info if filepath.lower().endswith('.pdf') else None, text)
-        
+        sections = build_structured_sections(parsed_data, table_info if filepath.lower().endswith('.pdf') else None, text if not use_llm else "")
+
         # Add metadata
         parsed_data['file_type'] = os.path.splitext(filepath)[1].lower()
         parsed_data['processing_date'] = datetime.now().isoformat()
         parsed_data['sections'] = sections
-        
+
         result = {
             'success': True,
             'data': parsed_data,
             'metadata': {
-                'characters_processed': len(text),
-                'file_type': parsed_data['file_type']
+                'characters_processed': len(text) if not use_llm else 0,
+                'file_type': parsed_data['file_type'],
+                'extraction_method': 'llm' if use_llm else 'ocr'
             }
         }
-        
+
         logger.info("Payslip processing completed successfully")
         return result
-        
+
     except Exception as e:
         error_msg = f"Error processing payslip: {str(e)}\n{traceback.format_exc()}"
         logger.error(error_msg)
