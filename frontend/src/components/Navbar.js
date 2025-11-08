@@ -134,7 +134,11 @@ const Navbar = () => {
         <ListItemText>Settings</ListItemText>
       </MenuItem>
       <Divider />
-      <MenuItem onClick={handleMenuClose}>
+      <MenuItem 
+        component={RouterLink}
+        to="/help"
+        onClick={handleMenuClose}
+      >
         <ListItemIcon>
           <HelpIcon fontSize="small" />
         </ListItemIcon>

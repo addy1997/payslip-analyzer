@@ -65,22 +65,31 @@ const Upload = () => {
     e.preventDefault();
     
     try {
+      let result;
       if (manualMode) {
-        await analyzeManualEntry({
+        result = await analyzeManualEntry({
           gross_pay: parseFloat(formData.grossPay),
           net_pay: parseFloat(formData.netPay),
           tax_code: formData.taxCode,
           pay_date: formData.payDate,
         });
       } else if (file) {
-        await processPayslip(file);
+        result = await processPayslip(file);
       } else {
         throw new Error('Please upload a file or fill in the manual form');
       }
       
-      navigate('/results');
+      console.log('Processed data:', result);
+      
+      // Navigate to results after a short delay to ensure state is updated
+      setTimeout(() => {
+        navigate('/results');
+      }, 100);
+      
     } catch (error) {
       console.error('Error processing payslip:', error);
+      // Show error to user
+      alert(`Error: ${error.message || 'Failed to process payslip'}`);
     }
   };
 

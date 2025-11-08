@@ -6,6 +6,8 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Upload from './pages/Upload';
 import Results from './pages/Results';
+import History from './pages/History';
+import Help from './pages/Help';
 import { PayslipProvider } from './context/PayslipContext';
 
 const theme = createTheme({
@@ -41,6 +43,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/upload" element={<Upload />} />
                 <Route path="/results" element={<Results />} />
+                <Route path="/history" element={<History />} />
+                <Route path="/help" element={<Help />} />
               </Routes>
             </main>
           </div>
