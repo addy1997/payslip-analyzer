@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDropzone } from 'react-dropzone';
 import { usePayslip } from '../context/PayslipContext';
+import { useMutation } from '@tanstack/react-query';
 import { 
   Box, 
   Button, 
@@ -37,7 +38,9 @@ const Upload = () => {
     payDate: new Date().toISOString().split('T')[0],
   });
   
-  const { processPayslip, analyzeManualEntry, loading, error } = usePayslip();
+  const { processPayslip, analyzeManualEntry, loading, error, setProcessedResult, showMessage } = usePayslip();
+  const [jobLoading, setJobLoading] = useState(false);
+  const [jobId, setJobId] = useState(null);
   const navigate = useNavigate();
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -74,7 +77,50 @@ const Upload = () => {
           pay_date: formData.payDate,
         });
       } else if (file) {
-        result = await processPayslip(file);
+        // Submit async job and poll status
+        setJobLoading(true);
+        const formData = new FormData();
+        formData.append('file', file);
+        const resp = await fetch('/api/payslip/submit', { method: 'POST', body: formData });
+        const json = await resp.json();
+        if (!resp.ok || !json.success) {
+          throw new Error(json.error || 'Failed to submit job');
+        }
+        setJobId(json.job_id);
+        // Poll status
+        const start = Date.now();
+        await new Promise((resolve, reject) => {
+          const interval = setInterval(async () => {
+            try {
+              const s = await fetch(`/api/payslip/status/${json.job_id}`);
+              const sj = await s.json();
+              if (!s.ok || !sj.success) {
+                clearInterval(interval);
+                reject(new Error(sj.error || 'Job status error'));
+                return;
+              }
+              if (sj.status === 'finished') {
+                clearInterval(interval);
+                if (sj.result && sj.result.success && sj.result.data) {
+                  const processingTime = (Date.now() - start) / 1000;
+                  // Normalize shape identical to processPayslip flow handled inside Results; keep data as-is
+                  setProcessedResult(sj.result, sj.result.metadata?.extraction_method || 'unknown', processingTime);
+                  resolve(sj.result);
+                } else {
+                  reject(new Error(sj.result?.error || 'Job finished without data'));
+                }
+              } else if (sj.status === 'failed') {
+                clearInterval(interval);
+                reject(new Error(sj.error || 'Job failed'));
+              }
+            } catch (err) {
+              clearInterval(interval);
+              reject(err);
+            }
+          }, 1000);
+        });
+        setJobLoading(false);
+        result = { success: true };
       } else {
         throw new Error('Please upload a file or fill in the manual form');
       }
@@ -89,7 +135,8 @@ const Upload = () => {
     } catch (error) {
       console.error('Error processing payslip:', error);
       // Show error to user
-      alert(`Error: ${error.message || 'Failed to process payslip'}`);
+      showMessage(`Error: ${error.message || 'Failed to process payslip'}`, 'error');
+      setJobLoading(false);
     }
   };
 
@@ -281,9 +328,9 @@ const Upload = () => {
             variant="contained"
             color="primary"
             onClick={handleSubmit}
-            disabled={(manualMode ? !formData.grossPay || !formData.netPay : !file) || loading}
+            disabled={(manualMode ? !formData.grossPay || !formData.netPay : !file) || loading || jobLoading}
           >
-            {loading ? <CircularProgress size={24} /> : 'Next'}
+            {(loading || jobLoading) ? <CircularProgress size={24} /> : 'Next'}
           </Button>
         )}
       </Box>

@@ -11,6 +11,7 @@ services:
       - FLASK_APP=run.py
       - FLASK_ENV=development
       - FLASK_DEBUG=1
+      - REDIS_URL=redis://redis:6379/0
     command: ["flask", "run", "--host=0.0.0.0", "--port=5000"]
     restart: unless-stopped
 
@@ -29,4 +30,24 @@ services:
     command: ["npm", "start"]
     depends_on:
       - backend
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: ["rq", "worker", "-u", "redis://redis:6379/0", "payslip"]
+    depends_on:
+      - redis
+    volumes:
+      - ./backend:/app
+    environment:
+      - REDIS_URL=redis://redis:6379/0
     restart: unless-stopped

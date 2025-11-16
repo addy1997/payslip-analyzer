@@ -191,6 +191,7 @@ const getInitialState = () => {
   try {
     const savedState = localStorage.getItem('payslipState');
     const savedHistory = JSON.parse(localStorage.getItem('payslipHistory') || '[]');
+    const savedMaskPref = localStorage.getItem('maskPersonalDetails');
     
     return {
       payslipData: null,
@@ -199,7 +200,8 @@ const getInitialState = () => {
       extractionMethod: '',
       processingTime: 0,
       fileMetadata: null,
-      history: savedHistory || []
+      history: savedHistory || [],
+      maskPersonalDetails: savedMaskPref === 'true'
     };
   } catch (error) {
     console.error('Error loading saved state:', error);
@@ -210,7 +212,8 @@ const getInitialState = () => {
       extractionMethod: '',
       processingTime: 0,
       fileMetadata: null,
-      history: []
+      history: [],
+      maskPersonalDetails: false
     };
   }
 };
@@ -222,7 +225,7 @@ export const PayslipProvider = ({ children }) => {
   const { enqueueSnackbar } = useSnackbar();
   
   // Destructure state for easier access
-  const { payslipData, loading, error, extractionMethod, processingTime, fileMetadata, history } = state;
+  const { payslipData, loading, error, extractionMethod, processingTime, fileMetadata, history, maskPersonalDetails } = state;
   
   // Save state to localStorage whenever it changes
   useEffect(() => {
@@ -235,6 +238,15 @@ export const PayslipProvider = ({ children }) => {
       console.error('Error saving state to localStorage:', error);
     }
   }, [state]);
+
+  // Persist mask preference independently for quick access
+  useEffect(() => {
+    try {
+      localStorage.setItem('maskPersonalDetails', String(maskPersonalDetails));
+    } catch (error) {
+      console.error('Error saving mask preference:', error);
+    }
+  }, [maskPersonalDetails]);
   
   // Helper function to update state
   const updateState = (updates) => {
@@ -254,6 +266,55 @@ export const PayslipProvider = ({ children }) => {
       },
     });
   }, [enqueueSnackbar]);
+
+  // Allow setting processed result from async job flow
+  const setProcessedResult = useCallback((apiResult, extractionMethodVal = 'unknown', processingTimeVal = 0) => {
+    // apiResult could be the whole API payload { success, data, metadata }
+    // or already normalized { sections, metadata }
+    let normalized;
+    let extraction = extractionMethodVal;
+    try {
+      if (apiResult && apiResult.data) {
+        normalized = normalizePayslip(apiResult.data);
+        extraction = apiResult.metadata?.extraction_method || extractionMethodVal;
+      } else {
+        normalized = normalizePayslip(apiResult);
+      }
+    } catch (e) {
+      normalized = { sections: {}, metadata: {} };
+    }
+
+    updateState({
+      payslipData: normalized,
+      extractionMethod: extraction || 'unknown',
+      processingTime: processingTimeVal,
+      loading: false,
+      error: null
+    });
+  }, []);
+
+  // Generic updater for nested fields (e.g., 'sections.paymentSummary.grossPay')
+  const updateField = useCallback((path, value) => {
+    setState(prev => {
+      const next = JSON.parse(JSON.stringify(prev));
+      const parts = path.split('.');
+      let cur = next;
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (cur[parts[i]] == null) cur[parts[i]] = {};
+        cur = cur[parts[i]];
+      }
+      cur[parts[parts.length - 1]] = value;
+      return next;
+    });
+  }, []);
+
+  // Toggle/Set mask preference
+  const setMaskPersonalDetails = useCallback((value) => {
+    setState(prev => ({
+      ...prev,
+      maskPersonalDetails: Boolean(value)
+    }));
+  }, []);
 
   const processPayslip = async (file) => {
     const startTime = Date.now();
@@ -580,6 +641,9 @@ export const PayslipProvider = ({ children }) => {
     addToHistory,
     clearHistory,
     deleteHistoryItem,
+    setProcessedResult,
+    updateField,
+    setMaskPersonalDetails,
   };
 
   return (

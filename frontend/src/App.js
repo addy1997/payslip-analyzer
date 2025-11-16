@@ -9,6 +9,7 @@ import Results from './pages/Results';
 import History from './pages/History';
 import Help from './pages/Help';
 import { PayslipProvider } from './context/PayslipContext';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const theme = createTheme({
   palette: {
@@ -30,10 +31,13 @@ const theme = createTheme({
   },
 });
 
+const queryClient = new QueryClient();
+
 function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
+      <QueryClientProvider client={queryClient}>
       <PayslipProvider>
         <Router>
           <div className="app">
@@ -50,6 +54,7 @@ function App() {
           </div>
         </Router>
       </PayslipProvider>
+      </QueryClientProvider>
     </ThemeProvider>
   );
 }

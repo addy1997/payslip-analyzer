@@ -881,13 +881,22 @@ def process_payslip(filepath: str) -> Dict[str, Any]:
         parsed_data['processing_date'] = datetime.now().isoformat()
         parsed_data['sections'] = sections
 
+        # Basic confidence scaffolding: assign medium-high confidence to totals if present
+        confidence = {}
+        for k in ['gross_pay', 'net_pay', 'total_deductions', 'tax_amount', 'national_insurance']:
+            if parsed_data.get(k) is not None:
+                confidence[k] = 0.85
+
+        parsed_data['schema_version'] = '1.0'
         result = {
             'success': True,
             'data': parsed_data,
             'metadata': {
                 'characters_processed': len(text) if not use_llm else 0,
                 'file_type': parsed_data['file_type'],
-                'extraction_method': 'llm' if use_llm else 'ocr'
+                'extraction_method': 'llm' if use_llm else 'ocr',
+                'confidence': confidence,
+                'messages': []
             }
         }
 

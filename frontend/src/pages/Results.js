@@ -25,7 +25,9 @@ import {
   Zoom,
   Tabs,
   Tab,
-  Container
+  Container,
+  Switch,
+  FormControlLabel
 } from '@mui/material';
 import {
   AttachMoney as AttachMoneyIcon,
@@ -96,7 +98,9 @@ const Results = () => {
     downloadCSV,
     extractionMethod,
     processingTime,
-    fileMetadata
+    fileMetadata,
+    maskPersonalDetails,
+    setMaskPersonalDetails
   } = usePayslip();
 
   // Debug: Log the data received from context
@@ -144,6 +148,13 @@ const Results = () => {
 
   // Be defensive: if backend didn't wrap under `sections`, fall back to root
   const sections = payslipData?.sections || (payslipData && typeof payslipData === 'object' ? payslipData : {});
+  useEffect(() => {
+    // Debug log of sections keys to verify presence
+    try {
+      const keys = sections && typeof sections === 'object' ? Object.keys(sections) : [];
+      console.log('Results - sections keys:', keys);
+    } catch {}
+  }, [sections]);
   const hasAnyData = React.useMemo(() => {
     if (!sections || typeof sections !== 'object') return false;
     const keysToCheck = ['employeeDetails','paymentDetails','paymentSummary','earnings','deductions','ytdSummary'];
@@ -236,6 +247,33 @@ const Results = () => {
     // If value is a string with a trailing %
     if (typeof val === 'string' && (isPercent || val.trim().endsWith('%'))) return val;
     return val;
+  };
+
+  // Masking helpers for personal details
+  const maskString = (s) => {
+    if (s == null) return s;
+    const str = String(s);
+    // Keep whitespace and basic separators, mask other visible chars
+    return str.replace(/[^\s@._-]/g, '*');
+  };
+
+  const maskObjectValues = (obj) => {
+    if (!obj || typeof obj !== 'object') return obj;
+    const out = {};
+    Object.entries(obj).forEach(([k, v]) => {
+      if (v == null) {
+        out[k] = v;
+      } else if (typeof v === 'string' || typeof v === 'number') {
+        out[k] = maskString(v);
+      } else if (Array.isArray(v)) {
+        out[k] = v.map(item => (typeof item === 'object' ? maskObjectValues(item) : maskString(item)));
+      } else if (typeof v === 'object') {
+        out[k] = maskObjectValues(v);
+      } else {
+        out[k] = v;
+      }
+    });
+    return out;
   };
 
   const renderSectionCard = (title, content) => {
@@ -355,10 +393,24 @@ const Results = () => {
           </IconButton>
           
           <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>
-            {sections.employeeDetails?.employeeName || 'Payslip Analysis'}
+            {(maskPersonalDetails && sections.employeeDetails?.employeeName)
+              ? maskString(sections.employeeDetails.employeeName)
+              : (sections.employeeDetails?.employeeName || 'Payslip Analysis')}
           </Typography>
           
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <FormControlLabel
+              control={
+                <Switch
+                  color="primary"
+                  checked={!!maskPersonalDetails}
+                  onChange={(e) => setMaskPersonalDetails(e.target.checked)}
+                  size="small"
+                />
+              }
+              label="Hide Personal Info"
+              sx={{ mr: 1 }}
+            />
             {extractionMethod && (
               <Tooltip title={`Using ${extractionMethod} extraction`}>
                 <Chip 
@@ -531,7 +583,10 @@ const Results = () => {
               {/* Employee Details */}
               <Box id="employee-details" sx={{ mb: 4, pt: 2 }}>
                 <Typography variant="h5" gutterBottom>Employee Information</Typography>
-                {renderSectionCard('Personal Details', sections.employeeDetails)}
+                {renderSectionCard(
+                  'Personal Details', 
+                  maskPersonalDetails ? maskObjectValues(sections.employeeDetails) : sections.employeeDetails
+                )}
               </Box>
               
               {/* Payment Details */}
@@ -826,8 +881,36 @@ const Results = () => {
               No payslip data available
             </Typography>
             <Typography variant="body2" color="textSecondary" paragraph>
-              We couldn't find any payslip data to display. Please try uploading another file.
+              We couldn't find any structured payslip data to display.
             </Typography>
+
+            {/* Fallback: show raw payload if present */}
+            {payslipData && (
+              <Card variant="outlined" sx={{ textAlign: 'left', maxWidth: 960, mx: 'auto', mb: 2 }}>
+                <CardContent>
+                  <Typography variant="subtitle1" gutterBottom>Raw Result (debug)</Typography>
+                  <List dense>
+                    {Object.entries((payslipData.data && typeof payslipData.data === 'object') ? payslipData.data : payslipData)
+                      .slice(0, 50)
+                      .map(([k, v]) => (
+                        <ListItem key={k} disableGutters>
+                          <Grid container spacing={2}>
+                            <Grid item xs={4} md={3}>
+                              <Typography variant="body2" color="textSecondary">{String(k)}</Typography>
+                            </Grid>
+                            <Grid item xs={8} md={9}>
+                              <Typography variant="body2" sx={{ wordBreak: 'break-word' }}>
+                                {typeof v === 'object' ? JSON.stringify(v, null, 2) : String(v)}
+                              </Typography>
+                            </Grid>
+                          </Grid>
+                        </ListItem>
+                      ))}
+                  </List>
+                </CardContent>
+              </Card>
+            )}
+
             <Button 
               variant="contained" 
               color="primary" 
