@@ -1,0 +1,91 @@
+name: SetFit Train (Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      data_file:
+        description: 'Path to training data (JSONL/CSV)'
+        required: false
+        default: 'backend/data/synthetic_training_data.jsonl'
+      model_id:
+        description: 'Hugging Face model repo (e.g., your-org/payslip-setfit-mini)'
+        required: false
+        default: 'your-org/payslip-setfit-mini'
+      epochs:
+        description: 'Training epochs'
+        required: false
+        default: '3'
+      batch_size:
+        description: 'Batch size'
+        required: false
+        default: '8'
+  schedule:
+    - cron: '0 2 * * 1'  # Every Monday 02:00 UTC
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install \
+            setfit==1.0.3 sentence-transformers==2.2.2 \
+            transformers==4.36.2 torch==2.2.2 \
+            datasets==2.14.6 scikit-learn==1.2.2 \
+            pyarrow==12.0.1 huggingface_hub==0.21.4 pandas==2.0.3
+
+      - name: Prepare training data (fallback to synthetic if missing)
+        run: |
+          if [ ! -f "${{ github.event.inputs.data_file || 'backend/data/synthetic_training_data.jsonl' }}" ]; then \
+            echo "Training data not found. Generating synthetic data..."; \
+            python backend/app/data/synthetic_data_generator.py; \
+          else \
+            echo "Using provided data file: ${{ github.event.inputs.data_file }}"; \
+          fi
+
+      - name: Train SetFit model
+        env:
+          DATA_FILE: ${{ github.event.inputs.data_file || 'backend/data/synthetic_training_data.jsonl' }}
+          EPOCHS: ${{ github.event.inputs.epochs || '3' }}
+          BATCH_SIZE: ${{ github.event.inputs.batch_size || '8' }}
+        run: |
+          python backend/train_setfit_classifier.py \
+            --data-file "$DATA_FILE" \
+            --model-dir ./setfit_model \
+            --epochs "$EPOCHS" \
+            --batch-size "$BATCH_SIZE"
+
+      - name: Push model to Hugging Face Hub
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_MODEL_ID: ${{ github.event.inputs.model_id || 'your-org/payslip-setfit-mini' }}
+        run: |
+          python - <<'PY'
+          import os
+          from setfit import SetFitModel
+          from huggingface_hub import login
+          token = os.environ.get('HF_TOKEN')
+          repo_id = os.environ.get('HF_MODEL_ID')
+          if not token or not repo_id:
+              raise SystemExit('HF_TOKEN secret and model_id input are required')
+          login(token=token)
+          model = SetFitModel.from_pretrained('./setfit_model')
+          model.push_to_hub(repo_id)
+          print(f"Pushed model to https://huggingface.co/{repo_id}")
+          PY
+
+      - name: Upload model artifact (for debugging)
+        uses: actions/upload-artifact@v4
+        with:
+          name: setfit_model
+          path: setfit_model/

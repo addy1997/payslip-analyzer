@@ -1,0 +1,600 @@
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "Account: ****1234", "label": "OTHER"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "JW387968B", "label": "NI_NUMBER"}
+{"text_line": "Lisa Garcia", "label": "EMPLOYEE_NAME"}
+{"text_line": "Location: London", "label": "OTHER"}
+{"text_line": "Net Pay: £5475.34", "label": "NET_PAY"}
+{"text_line": "Sarah Clark", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Pay: £1590.32", "label": "NET_PAY"}
+{"text_line": "13/01/2025 - 23/01/2025", "label": "PAY_PERIOD"}
+{"text_line": "Liam Davis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "Noah Miller", "label": "EMPLOYEE_NAME"}
+{"text_line": "08/04/2025 - 23/04/2025", "label": "PAY_PERIOD"}
+{"text_line": "Tech Innovators Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Gross Pay: £2794.41", "label": "GROSS_PAY"}
+{"text_line": "Tech Innovators Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "CJ124305A", "label": "NI_NUMBER"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Jane Walker", "label": "EMPLOYEE_NAME"}
+{"text_line": "Pension: £334.88", "label": "DEDUCTION_LINE"}
+{"text_line": "XYZ Corporation", "label": "EMPLOYER_NAME"}
+{"text_line": "Oliver Garcia", "label": "EMPLOYEE_NAME"}
+{"text_line": "16/11/2025 - 01/12/2025", "label": "PAY_PERIOD"}
+{"text_line": "Amelia Garcia", "label": "EMPLOYEE_NAME"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Account: ****1234", "label": "OTHER"}
+{"text_line": "Net Pay: £2101.10", "label": "NET_PAY"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Pension: £230.05", "label": "DEDUCTION_LINE"}
+{"text_line": "1257L", "label": "TAX_CODE"}
+{"text_line": "28/06/2025 - 10/07/2025", "label": "PAY_PERIOD"}
+{"text_line": "25/10/2025 - 25/11/2025", "label": "PAY_PERIOD"}
+{"text_line": "1257L", "label": "TAX_CODE"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Income Tax: £139.94", "label": "DEDUCTION_LINE"}
+{"text_line": "Account: ****1234", "label": "OTHER"}
+{"text_line": "Income Tax: £228.47", "label": "DEDUCTION_LINE"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "1257L", "label": "TAX_CODE"}
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "Gross Pay: £5847.17", "label": "GROSS_PAY"}
+{"text_line": "Pension: £746.58", "label": "DEDUCTION_LINE"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "Union Dues: £279.62", "label": "DEDUCTION_LINE"}
+{"text_line": "Net Pay: £4319.79", "label": "NET_PAY"}
+{"text_line": "1257L M1", "label": "TAX_CODE"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "Net Pay: £1898.80", "label": "NET_PAY"}
+{"text_line": "Michael Brown", "label": "EMPLOYEE_NAME"}
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "National Insurance: £512.02", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £4625.37", "label": "GROSS_PAY"}
+{"text_line": "Gross Pay: £6293.59", "label": "GROSS_PAY"}
+{"text_line": "Net Pay: £7499.27", "label": "NET_PAY"}
+{"text_line": "Net Pay: £2883.91", "label": "NET_PAY"}
+{"text_line": "Net Pay: £4924.19", "label": "NET_PAY"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Isla Walker", "label": "EMPLOYEE_NAME"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "Gross Pay: £7257.01", "label": "GROSS_PAY"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Isla Walker", "label": "EMPLOYEE_NAME"}
+{"text_line": "1257L", "label": "TAX_CODE"}
+{"text_line": "Net Pay: £7932.28", "label": "NET_PAY"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £4910.45", "label": "NET_PAY"}
+{"text_line": "Net Pay: £4299.64", "label": "NET_PAY"}
+{"text_line": "Total Deductions: £1442.99", "label": "TOTALS_LINE"}
+{"text_line": "Location: London", "label": "OTHER"}
+{"text_line": "TH556510B", "label": "NI_NUMBER"}
+{"text_line": "Lisa Clark", "label": "EMPLOYEE_NAME"}
+{"text_line": "Gross Pay: £5752.52", "label": "GROSS_PAY"}
+{"text_line": "Sarah Wilson", "label": "EMPLOYEE_NAME"}
+{"text_line": "Gross Pay: £4289.06", "label": "GROSS_PAY"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "Net Pay: £7955.75", "label": "NET_PAY"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "17/10/2025 - 07/11/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Pay: £3544.51", "label": "NET_PAY"}
+{"text_line": "Total Deductions: £852.08", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £5320.72", "label": "NET_PAY"}
+{"text_line": "Net Pay: £4838.40", "label": "NET_PAY"}
+{"text_line": "WW329248B", "label": "NI_NUMBER"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "Retail Group PLC", "label": "EMPLOYER_NAME"}
+{"text_line": "Gross Pay: £5123.93", "label": "GROSS_PAY"}
+{"text_line": "PE052239C", "label": "NI_NUMBER"}
+{"text_line": "SB179325B", "label": "NI_NUMBER"}
+{"text_line": "Net Pay: £1029.46", "label": "NET_PAY"}
+{"text_line": "Gross Pay: £2779.05", "label": "GROSS_PAY"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "05/10/2025 - 12/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Pay: £2287.63", "label": "NET_PAY"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Tech Innovators Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Net Pay: £5370.59", "label": "NET_PAY"}
+{"text_line": "1257L", "label": "TAX_CODE"}
+{"text_line": "Employee ID: EMP12345", "label": "OTHER"}
+{"text_line": "AB583920B", "label": "NI_NUMBER"}
+{"text_line": "27/04/2025 - 13/05/2025", "label": "PAY_PERIOD"}
+{"text_line": "Liam Davis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Gross Pay: £3056.25", "label": "GROSS_PAY"}
+{"text_line": "Net Pay: £3045.36", "label": "NET_PAY"}
+{"text_line": "CS634854A", "label": "NI_NUMBER"}
+{"text_line": "27/08/2025 - 06/09/2025", "label": "PAY_PERIOD"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "Gross Pay: £2805.26", "label": "GROSS_PAY"}
+{"text_line": "21/09/2025 - 01/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Pay: £1454.34", "label": "NET_PAY"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "1257L M1", "label": "TAX_CODE"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Pension: £627.04", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £1267.90", "label": "GROSS_PAY"}
+{"text_line": "Gross Pay: £7106.66", "label": "GROSS_PAY"}
+{"text_line": "1257L", "label": "TAX_CODE"}
+{"text_line": "03/02/2025 - 04/03/2025", "label": "PAY_PERIOD"}
+{"text_line": "Union Dues: £853.40", "label": "DEDUCTION_LINE"}
+{"text_line": "Net Pay: £1134.72", "label": "NET_PAY"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "11/04/2025 - 28/04/2025", "label": "PAY_PERIOD"}
+{"text_line": "WC842665C", "label": "NI_NUMBER"}
+{"text_line": "1257L M1", "label": "TAX_CODE"}
+{"text_line": "Net Pay: £7104.62", "label": "NET_PAY"}
+{"text_line": "Student Loan: £25.24", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £6786.83", "label": "GROSS_PAY"}
+{"text_line": "Pension: £135.28", "label": "DEDUCTION_LINE"}
+{"text_line": "Lisa Young", "label": "EMPLOYEE_NAME"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "Gross Pay: £1256.73", "label": "GROSS_PAY"}
+{"text_line": "01/07/2025 - 07/07/2025", "label": "PAY_PERIOD"}
+{"text_line": "Noah Wilson", "label": "EMPLOYEE_NAME"}
+{"text_line": "Gross Pay: £1768.72", "label": "GROSS_PAY"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £7147.68", "label": "NET_PAY"}
+{"text_line": "XYZ Corporation", "label": "EMPLOYER_NAME"}
+{"text_line": "Pension: £539.96", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £3454.26", "label": "GROSS_PAY"}
+{"text_line": "Lisa Miller", "label": "EMPLOYEE_NAME"}
+{"text_line": "PT165807A", "label": "NI_NUMBER"}
+{"text_line": "ZZ314169A", "label": "NI_NUMBER"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £7353.87", "label": "NET_PAY"}
+{"text_line": "SC692050C", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £7764.87", "label": "GROSS_PAY"}
+{"text_line": "Gross Pay: £4636.85", "label": "GROSS_PAY"}
+{"text_line": "Employee ID: EMP12345", "label": "OTHER"}
+{"text_line": "Total Deductions: £1114.93", "label": "TOTALS_LINE"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "TW066983A", "label": "NI_NUMBER"}
+{"text_line": "Tech Innovators Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "31/08/2025 - 07/09/2025", "label": "PAY_PERIOD"}
+{"text_line": "Account: ****1234", "label": "OTHER"}
+{"text_line": "Sarah Davis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "25/09/2025 - 01/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "Union Dues: £421.04", "label": "DEDUCTION_LINE"}
+{"text_line": "11/04/2025 - 30/04/2025", "label": "PAY_PERIOD"}
+{"text_line": "Income Tax: £113.46", "label": "DEDUCTION_LINE"}
+{"text_line": "Sophia Wilson", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Pay: £5293.02", "label": "NET_PAY"}
+{"text_line": "Retail Group PLC", "label": "EMPLOYER_NAME"}
+{"text_line": "23/09/2025 - 10/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "John Miller", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "Net Pay: £2074.54", "label": "NET_PAY"}
+{"text_line": "JA855115C", "label": "NI_NUMBER"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "Lisa Walker", "label": "EMPLOYEE_NAME"}
+{"text_line": "CT429738A", "label": "NI_NUMBER"}
+{"text_line": "Net Pay: £1666.92", "label": "NET_PAY"}
+{"text_line": "Net Pay: £2112.14", "label": "NET_PAY"}
+{"text_line": "12/05/2025 - 28/05/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Pay: £6791.42", "label": "NET_PAY"}
+{"text_line": "JP725720B", "label": "NI_NUMBER"}
+{"text_line": "Amelia Garcia", "label": "EMPLOYEE_NAME"}
+{"text_line": "Oliver Walker", "label": "EMPLOYEE_NAME"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "National Insurance: £908.21", "label": "DEDUCTION_LINE"}
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "CR785964B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £3629.93", "label": "GROSS_PAY"}
+{"text_line": "Total Deductions: £2980.24", "label": "TOTALS_LINE"}
+{"text_line": "Lisa Brown", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Pay: £4727.69", "label": "NET_PAY"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £5355.13", "label": "NET_PAY"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "1257L M1", "label": "TAX_CODE"}
+{"text_line": "Gross Pay: £5052.77", "label": "GROSS_PAY"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Location: London", "label": "OTHER"}
+{"text_line": "Global Holdings LLC", "label": "EMPLOYER_NAME"}
+{"text_line": "JA093431A", "label": "NI_NUMBER"}
+{"text_line": "Pension: £397.77", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £7929.00", "label": "GROSS_PAY"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "1257L M1", "label": "TAX_CODE"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "Gross Pay: £2495.18", "label": "GROSS_PAY"}
+{"text_line": "30/06/2025 - 17/07/2025", "label": "PAY_PERIOD"}
+{"text_line": "John Smith", "label": "EMPLOYEE_NAME"}
+{"text_line": "21/01/2025 - 09/02/2025", "label": "PAY_PERIOD"}
+{"text_line": "25/05/2025 - 03/06/2025", "label": "PAY_PERIOD"}
+{"text_line": "Jane Johnson", "label": "EMPLOYEE_NAME"}
+{"text_line": "RP788096B", "label": "NI_NUMBER"}
+{"text_line": "GE550530B", "label": "NI_NUMBER"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "SC661749A", "label": "NI_NUMBER"}
+{"text_line": "04/02/2025 - 16/02/2025", "label": "PAY_PERIOD"}
+{"text_line": "Student Loan: £647.64", "label": "DEDUCTION_LINE"}
+{"text_line": "National Insurance: £212.83", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £2936.08", "label": "GROSS_PAY"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £5021.93", "label": "NET_PAY"}
+{"text_line": "Union Dues: £986.04", "label": "DEDUCTION_LINE"}
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "Gross Pay: £5931.53", "label": "GROSS_PAY"}
+{"text_line": "Pension: £940.67", "label": "DEDUCTION_LINE"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Education Authority", "label": "EMPLOYER_NAME"}
+{"text_line": "Emma Brown", "label": "EMPLOYEE_NAME"}
+{"text_line": "Tech Innovators Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "16/08/2025 - 16/09/2025", "label": "PAY_PERIOD"}
+{"text_line": "Lisa Garcia", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Pay: £1667.15", "label": "NET_PAY"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "06/10/2025 - 22/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "SR563755B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £3072.56", "label": "GROSS_PAY"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "14/04/2025 - 14/05/2025", "label": "PAY_PERIOD"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "26/09/2025 - 25/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "Total Deductions: £1223.98", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £4998.47", "label": "NET_PAY"}
+{"text_line": "Net Pay: £6107.41", "label": "NET_PAY"}
+{"text_line": "Amelia Miller", "label": "EMPLOYEE_NAME"}
+{"text_line": "HT179757B", "label": "NI_NUMBER"}
+{"text_line": "National Insurance: £252.39", "label": "DEDUCTION_LINE"}
+{"text_line": "Union Dues: £811.40", "label": "DEDUCTION_LINE"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "Lisa Wilson", "label": "EMPLOYEE_NAME"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "XYZ Corporation", "label": "EMPLOYER_NAME"}
+{"text_line": "XYZ Corporation", "label": "EMPLOYER_NAME"}
+{"text_line": "Net Pay: £7685.02", "label": "NET_PAY"}
+{"text_line": "Education Authority", "label": "EMPLOYER_NAME"}
+{"text_line": "Gross Pay: £1321.84", "label": "GROSS_PAY"}
+{"text_line": "Total Deductions: £1412.00", "label": "TOTALS_LINE"}
+{"text_line": "Retail Group PLC", "label": "EMPLOYER_NAME"}
+{"text_line": "29/12/2024 - 28/01/2025", "label": "PAY_PERIOD"}
+{"text_line": "XYZ Corporation", "label": "EMPLOYER_NAME"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £7245.19", "label": "NET_PAY"}
+{"text_line": "National Insurance: £104.81", "label": "DEDUCTION_LINE"}
+{"text_line": "Pension: £858.19", "label": "DEDUCTION_LINE"}
+{"text_line": "22/02/2025 - 06/03/2025", "label": "PAY_PERIOD"}
+{"text_line": "11/05/2025 - 08/06/2025", "label": "PAY_PERIOD"}
+{"text_line": "Union Dues: £950.03", "label": "DEDUCTION_LINE"}
+{"text_line": "ES471332A", "label": "NI_NUMBER"}
+{"text_line": "ST906535A", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £7344.52", "label": "GROSS_PAY"}
+{"text_line": "Union Dues: £779.71", "label": "DEDUCTION_LINE"}
+{"text_line": "21/06/2025 - 29/06/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Global Holdings LLC", "label": "EMPLOYER_NAME"}
+{"text_line": "Global Holdings LLC", "label": "EMPLOYER_NAME"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Total Deductions: £1889.24", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £3355.35", "label": "NET_PAY"}
+{"text_line": "1257L W1", "label": "TAX_CODE"}
+{"text_line": "Union Dues: £480.07", "label": "DEDUCTION_LINE"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "Retail Group PLC", "label": "EMPLOYER_NAME"}
+{"text_line": "Emma Walker", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Pay: £6282.95", "label": "NET_PAY"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "19/04/2025 - 03/05/2025", "label": "PAY_PERIOD"}
+{"text_line": "AE528695B", "label": "NI_NUMBER"}
+{"text_line": "SB751898B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £1712.06", "label": "GROSS_PAY"}
+{"text_line": "XYZ Corporation", "label": "EMPLOYER_NAME"}
+{"text_line": "29/10/2025 - 18/11/2025", "label": "PAY_PERIOD"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "BT447528C", "label": "NI_NUMBER"}
+{"text_line": "1257L W1", "label": "TAX_CODE"}
+{"text_line": "Retail Group PLC", "label": "EMPLOYER_NAME"}
+{"text_line": "ZG026917C", "label": "NI_NUMBER"}
+{"text_line": "Net Pay: £5286.55", "label": "NET_PAY"}
+{"text_line": "HE821163A", "label": "NI_NUMBER"}
+{"text_line": "27/05/2025 - 12/06/2025", "label": "PAY_PERIOD"}
+{"text_line": "Total Deductions: £755.87", "label": "TOTALS_LINE"}
+{"text_line": "30/05/2025 - 26/06/2025", "label": "PAY_PERIOD"}
+{"text_line": "24/02/2025 - 03/03/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Pay: £7991.64", "label": "NET_PAY"}
+{"text_line": "Employee ID: EMP12345", "label": "OTHER"}
+{"text_line": "Noah Lewis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Income Tax: £843.43", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £6512.32", "label": "GROSS_PAY"}
+{"text_line": "National Insurance: £61.16", "label": "DEDUCTION_LINE"}
+{"text_line": "Union Dues: £124.59", "label": "DEDUCTION_LINE"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "Robert Johnson", "label": "EMPLOYEE_NAME"}
+{"text_line": "National Insurance: £879.92", "label": "DEDUCTION_LINE"}
+{"text_line": "Income Tax: £169.98", "label": "DEDUCTION_LINE"}
+{"text_line": "JR852982B", "label": "NI_NUMBER"}
+{"text_line": "Net Pay: £4101.74", "label": "NET_PAY"}
+{"text_line": "Gross Pay: £3608.22", "label": "GROSS_PAY"}
+{"text_line": "1257L W1", "label": "TAX_CODE"}
+{"text_line": "Pension: £698.78", "label": "DEDUCTION_LINE"}
+{"text_line": "Pension: £219.71", "label": "DEDUCTION_LINE"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "Gross Pay: £3636.19", "label": "GROSS_PAY"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "Gross Pay: £5479.91", "label": "GROSS_PAY"}
+{"text_line": "National Insurance: £742.08", "label": "DEDUCTION_LINE"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "Account: ****1234", "label": "OTHER"}
+{"text_line": "Student Loan: £565.32", "label": "DEDUCTION_LINE"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "1257L W1", "label": "TAX_CODE"}
+{"text_line": "Oliver Young", "label": "EMPLOYEE_NAME"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "National Insurance: £760.22", "label": "DEDUCTION_LINE"}
+{"text_line": "Net Pay: £3109.99", "label": "NET_PAY"}
+{"text_line": "20/02/2025 - 03/03/2025", "label": "PAY_PERIOD"}
+{"text_line": "07/09/2025 - 01/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "Gross Pay: £1810.79", "label": "GROSS_PAY"}
+{"text_line": "Net Pay: £7362.64", "label": "NET_PAY"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "Account: ****1234", "label": "OTHER"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Net Pay: £1591.99", "label": "NET_PAY"}
+{"text_line": "26/12/2024 - 01/01/2025", "label": "PAY_PERIOD"}
+{"text_line": "Income Tax: £177.63", "label": "DEDUCTION_LINE"}
+{"text_line": "15/09/2025 - 30/09/2025", "label": "PAY_PERIOD"}
+{"text_line": "Robert Wilson", "label": "EMPLOYEE_NAME"}
+{"text_line": "Tech Innovators Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Pension: £232.47", "label": "DEDUCTION_LINE"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "25/12/2024 - 18/01/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Pay: £6663.68", "label": "NET_PAY"}
+{"text_line": "XYZ Corporation", "label": "EMPLOYER_NAME"}
+{"text_line": "National Insurance: £969.17", "label": "DEDUCTION_LINE"}
+{"text_line": "Income Tax: £134.08", "label": "DEDUCTION_LINE"}
+{"text_line": "Income Tax: £957.26", "label": "DEDUCTION_LINE"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Net Pay: £6664.46", "label": "NET_PAY"}
+{"text_line": "Global Holdings LLC", "label": "EMPLOYER_NAME"}
+{"text_line": "Michael Brown", "label": "EMPLOYEE_NAME"}
+{"text_line": "HT458412C", "label": "NI_NUMBER"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "02/09/2025 - 13/09/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "17/09/2025 - 11/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £7929.07", "label": "NET_PAY"}
+{"text_line": "Retail Group PLC", "label": "EMPLOYER_NAME"}
+{"text_line": "Jane Jones", "label": "EMPLOYEE_NAME"}
+{"text_line": "GE068229C", "label": "NI_NUMBER"}
+{"text_line": "PA311720B", "label": "NI_NUMBER"}
+{"text_line": "HB191185A", "label": "NI_NUMBER"}
+{"text_line": "JB306944B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £4944.27", "label": "GROSS_PAY"}
+{"text_line": "19/01/2025 - 10/02/2025", "label": "PAY_PERIOD"}
+{"text_line": "Noah Davis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "PJ471531C", "label": "NI_NUMBER"}
+{"text_line": "CZ328898B", "label": "NI_NUMBER"}
+{"text_line": "Account: ****1234", "label": "OTHER"}
+{"text_line": "Isla Smith", "label": "EMPLOYEE_NAME"}
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "Gross Pay: £5534.38", "label": "GROSS_PAY"}
+{"text_line": "12/06/2025 - 13/07/2025", "label": "PAY_PERIOD"}
+{"text_line": "National Insurance: £262.71", "label": "DEDUCTION_LINE"}
+{"text_line": "21/10/2025 - 27/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "XYZ Corporation", "label": "EMPLOYER_NAME"}
+{"text_line": "David Davis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Student Loan: £554.31", "label": "DEDUCTION_LINE"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "12/02/2025 - 09/03/2025", "label": "PAY_PERIOD"}
+{"text_line": "Education Authority", "label": "EMPLOYER_NAME"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "Lisa Miller", "label": "EMPLOYEE_NAME"}
+{"text_line": "BA529714C", "label": "NI_NUMBER"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Gross Pay: £6736.74", "label": "GROSS_PAY"}
+{"text_line": "PW264578C", "label": "NI_NUMBER"}
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "Pension: £373.60", "label": "DEDUCTION_LINE"}
+{"text_line": "National Insurance: £206.42", "label": "DEDUCTION_LINE"}
+{"text_line": "Net Pay: £1742.44", "label": "NET_PAY"}
+{"text_line": "Income Tax: £904.20", "label": "DEDUCTION_LINE"}
+{"text_line": "1257L M1", "label": "TAX_CODE"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "JR114575B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £7079.74", "label": "GROSS_PAY"}
+{"text_line": "Net Pay: £1394.97", "label": "NET_PAY"}
+{"text_line": "Net Pay: £4023.51", "label": "NET_PAY"}
+{"text_line": "02/04/2025 - 03/05/2025", "label": "PAY_PERIOD"}
+{"text_line": "Employee ID: EMP12345", "label": "OTHER"}
+{"text_line": "Gross Pay: £7440.06", "label": "GROSS_PAY"}
+{"text_line": "Pension: £350.06", "label": "DEDUCTION_LINE"}
+{"text_line": "Union Dues: £274.98", "label": "DEDUCTION_LINE"}
+{"text_line": "Net Pay: £7604.56", "label": "NET_PAY"}
+{"text_line": "Employee ID: EMP12345", "label": "OTHER"}
+{"text_line": "Gross Pay: £7871.46", "label": "GROSS_PAY"}
+{"text_line": "Michael Clark", "label": "EMPLOYEE_NAME"}
+{"text_line": "Emma Lewis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Gross Pay: £2070.16", "label": "GROSS_PAY"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Net Pay: £5316.08", "label": "NET_PAY"}
+{"text_line": "Sophia Taylor", "label": "EMPLOYEE_NAME"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "1257L", "label": "TAX_CODE"}
+{"text_line": "Net Pay: £4392.96", "label": "NET_PAY"}
+{"text_line": "Student Loan: £730.45", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £7055.55", "label": "GROSS_PAY"}
+{"text_line": "ZJ936456A", "label": "NI_NUMBER"}
+{"text_line": "EW583954C", "label": "NI_NUMBER"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "WH114947A", "label": "NI_NUMBER"}
+{"text_line": "Location: London", "label": "OTHER"}
+{"text_line": "Total Deductions: £1859.09", "label": "TOTALS_LINE"}
+{"text_line": "Net Pay: £6595.33", "label": "NET_PAY"}
+{"text_line": "Income Tax: £752.14", "label": "DEDUCTION_LINE"}
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Tech Innovators Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Liam Lewis", "label": "EMPLOYEE_NAME"}
+{"text_line": "CB212358B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £3154.76", "label": "GROSS_PAY"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "28/01/2025 - 28/02/2025", "label": "PAY_PERIOD"}
+{"text_line": "Sophia Young", "label": "EMPLOYEE_NAME"}
+{"text_line": "David Davis", "label": "EMPLOYEE_NAME"}
+{"text_line": "HS832213C", "label": "NI_NUMBER"}
+{"text_line": "13/09/2025 - 06/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "05/08/2025 - 04/09/2025", "label": "PAY_PERIOD"}
+{"text_line": "Location: London", "label": "OTHER"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "Year to Date Gross", "label": "TOTALS_LINE"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "National Insurance: £973.21", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £4123.94", "label": "GROSS_PAY"}
+{"text_line": "30/03/2025 - 08/04/2025", "label": "PAY_PERIOD"}
+{"text_line": "Noah Davis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Pay: £4257.03", "label": "NET_PAY"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Net Pay: £4373.24", "label": "NET_PAY"}
+{"text_line": "Global Holdings LLC", "label": "EMPLOYER_NAME"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "Employee ID: EMP12345", "label": "OTHER"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Liam Wilson", "label": "EMPLOYEE_NAME"}
+{"text_line": "Net Pay: £5466.96", "label": "NET_PAY"}
+{"text_line": "David Lewis", "label": "EMPLOYEE_NAME"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "SJ016341A", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £1525.54", "label": "GROSS_PAY"}
+{"text_line": "Gross Pay: £6098.62", "label": "GROSS_PAY"}
+{"text_line": "Gross Pay: £4984.04", "label": "GROSS_PAY"}
+{"text_line": "National Insurance: £316.40", "label": "DEDUCTION_LINE"}
+{"text_line": "Union Dues: £813.16", "label": "DEDUCTION_LINE"}
+{"text_line": "ZA944929A", "label": "NI_NUMBER"}
+{"text_line": "06/08/2025 - 24/08/2025", "label": "PAY_PERIOD"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Acme Inc", "label": "EMPLOYER_NAME"}
+{"text_line": "Jane Davis", "label": "EMPLOYEE_NAME"}
+{"text_line": "Location: London", "label": "OTHER"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "17/08/2025 - 15/09/2025", "label": "PAY_PERIOD"}
+{"text_line": "EA051482C", "label": "NI_NUMBER"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "Oliver Garcia", "label": "EMPLOYEE_NAME"}
+{"text_line": "10/07/2025 - 08/08/2025", "label": "PAY_PERIOD"}
+{"text_line": "Net Pay: £4205.39", "label": "NET_PAY"}
+{"text_line": "Gross Pay: £6916.52", "label": "GROSS_PAY"}
+{"text_line": "1257L", "label": "TAX_CODE"}
+{"text_line": "Sophia Jones", "label": "EMPLOYEE_NAME"}
+{"text_line": "SRT", "label": "TAX_CODE"}
+{"text_line": "Net Pay: £4966.45", "label": "NET_PAY"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Noah Smith", "label": "EMPLOYEE_NAME"}
+{"text_line": "Gross Pay: £3898.75", "label": "GROSS_PAY"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "David Williams", "label": "EMPLOYEE_NAME"}
+{"text_line": "Student Loan: £26.79", "label": "DEDUCTION_LINE"}
+{"text_line": "Gross Pay: £1635.21", "label": "GROSS_PAY"}
+{"text_line": "JR938053B", "label": "NI_NUMBER"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Education Authority", "label": "EMPLOYER_NAME"}
+{"text_line": "18/07/2025 - 18/08/2025", "label": "PAY_PERIOD"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Total Deductions: £2186.81", "label": "TOTALS_LINE"}
+{"text_line": "NHS Trust", "label": "EMPLOYER_NAME"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "D0", "label": "TAX_CODE"}
+{"text_line": "04/07/2025 - 30/07/2025", "label": "PAY_PERIOD"}
+{"text_line": "Gross Pay: £5542.49", "label": "GROSS_PAY"}
+{"text_line": "GE269314C", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £2701.55", "label": "GROSS_PAY"}
+{"text_line": "Gross Pay: £3753.56", "label": "GROSS_PAY"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "BH054595B", "label": "NI_NUMBER"}
+{"text_line": "Year to Date Tax", "label": "TOTALS_LINE"}
+{"text_line": "Gross Pay: £7811.23", "label": "GROSS_PAY"}
+{"text_line": "26/03/2025 - 04/04/2025", "label": "PAY_PERIOD"}
+{"text_line": "Emma Jones", "label": "EMPLOYEE_NAME"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "CW611896C", "label": "NI_NUMBER"}
+{"text_line": "Total Deductions: £1712.85", "label": "TOTALS_LINE"}
+{"text_line": "Student Loan: £777.20", "label": "DEDUCTION_LINE"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "Employee ID: EMP12345", "label": "OTHER"}
+{"text_line": "CR358011C", "label": "NI_NUMBER"}
+{"text_line": "30/09/2025 - 09/10/2025", "label": "PAY_PERIOD"}
+{"text_line": "Account: ****1234", "label": "OTHER"}
+{"text_line": "Union Dues: £654.18", "label": "DEDUCTION_LINE"}
+{"text_line": "HZ283730B", "label": "NI_NUMBER"}
+{"text_line": "John Lewis", "label": "EMPLOYEE_NAME"}
+{"text_line": "NT", "label": "TAX_CODE"}
+{"text_line": "Retail Group PLC", "label": "EMPLOYER_NAME"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "Income Tax: £358.45", "label": "DEDUCTION_LINE"}
+{"text_line": "ABC Company Ltd", "label": "EMPLOYER_NAME"}
+{"text_line": "Sarah Garcia", "label": "EMPLOYEE_NAME"}
+{"text_line": "TA967834B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £3012.79", "label": "GROSS_PAY"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Gross Pay: £4626.89", "label": "GROSS_PAY"}
+{"text_line": "Global Holdings LLC", "label": "EMPLOYER_NAME"}
+{"text_line": "1257L W1", "label": "TAX_CODE"}
+{"text_line": "Net Payment", "label": "TOTALS_LINE"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Oliver Walker", "label": "EMPLOYEE_NAME"}
+{"text_line": "13/01/2025 - 08/02/2025", "label": "PAY_PERIOD"}
+{"text_line": "Location: London", "label": "OTHER"}
+{"text_line": "Gross Pay: £1092.21", "label": "GROSS_PAY"}
+{"text_line": "Department: Finance", "label": "OTHER"}
+{"text_line": "John Young", "label": "EMPLOYEE_NAME"}
+{"text_line": "Gross Pay: £4236.98", "label": "GROSS_PAY"}
+{"text_line": "Global Holdings LLC", "label": "EMPLOYER_NAME"}
+{"text_line": "Page 1 of 2", "label": "OTHER"}
+{"text_line": "Sort Code: 00-00-00", "label": "OTHER"}
+{"text_line": "29/01/2025 - 10/02/2025", "label": "PAY_PERIOD"}
+{"text_line": "Total Deductions: £2497.49", "label": "TOTALS_LINE"}
+{"text_line": "SW149642A", "label": "NI_NUMBER"}
+{"text_line": "BR", "label": "TAX_CODE"}
+{"text_line": "AW737727B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £2513.63", "label": "GROSS_PAY"}
+{"text_line": "Union Dues: £886.37", "label": "DEDUCTION_LINE"}
+{"text_line": "Robert Smith", "label": "EMPLOYEE_NAME"}
+{"text_line": "Pension: £441.67", "label": "DEDUCTION_LINE"}
+{"text_line": "PS526169C", "label": "NI_NUMBER"}
+{"text_line": "SR726496B", "label": "NI_NUMBER"}
+{"text_line": "Gross Pay: £3244.77", "label": "GROSS_PAY"}
