@@ -33,16 +33,19 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.9'
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
+          python -m pip install --upgrade pip setuptools wheel
+          # Install numpy first, then pandas with compatible wheels to avoid ABI mismatch
+          pip install numpy==1.23.5
+          pip install pandas==1.5.3
           pip install \
             setfit==1.0.3 sentence-transformers==2.2.2 \
             transformers==4.36.2 torch==2.2.2 \
             datasets==2.14.6 scikit-learn==1.2.2 \
-            pyarrow==12.0.1 huggingface_hub==0.21.4 pandas==2.0.3
+            pyarrow==12.0.1 huggingface_hub==0.21.4
 
       - name: Prepare training data (fallback to synthetic if missing)
         run: |
