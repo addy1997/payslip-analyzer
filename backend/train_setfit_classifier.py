@@ -171,10 +171,9 @@ class PayslipSetFitTrainer:
                    learning_rate: float = 2e-5) -> SetFitModel:
         """Train the SetFit model"""
         
-        # Initialize SetFit model
+        # Initialize SetFit model (single-label classification)
         self.model = SetFitModel.from_pretrained(
-            self.model_name,
-            multi_target_strategy="multi-output"
+            self.model_name
         )
         
         # Create trainer
@@ -187,6 +186,7 @@ class PayslipSetFitTrainer:
             batch_size=batch_size,
             num_epochs=num_epochs,
             learning_rate=learning_rate,
+            multi_label=False,
             column_mapping={"text": "text", "label": "label"}
         )
         
