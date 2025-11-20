@@ -77,6 +77,7 @@ def load_training_data(path: str) -> Tuple[List[str], List[int]]:
 
                 if text and label in LABEL_TO_INT:
                     texts.append(text)
+                    # Convert label to Python native int
                     labels.append(int(LABEL_TO_INT[label]))
 
     elif path.suffix == ".csv":
@@ -86,7 +87,8 @@ def load_training_data(path: str) -> Tuple[List[str], List[int]]:
             label = str(row["label"]).strip()
             if text and label in LABEL_TO_INT:
                 texts.append(text)
-                labels.append(int(LABEL_TO_INT[label]))
+                # Convert label to Python native int
+                labels.append(LABEL_TO_INT[label])
 
     else:
         raise ValueError("Dataset must be .jsonl or .csv")
@@ -100,18 +102,25 @@ def load_training_data(path: str) -> Tuple[List[str], List[int]]:
 # ============================================================
 
 def create_dataset(texts: List[str], labels: List[int], test_size: float = 0.2):
+    # Ensure all labels are Python native integers
+    labels = [int(label) for label in labels]
+    
     train_x, test_x, train_y, test_y = train_test_split(
         texts, labels, test_size=test_size, random_state=42, stratify=labels
     )
 
+    # Convert to Python native types to avoid numpy types
+    train_y = [int(label) for label in train_y]
+    test_y = [int(label) for label in test_y]
+
     train_dataset = Dataset.from_dict({
         "text": train_x,
-        "label": [int(l) for l in train_y]
+        "label": train_y
     })
 
     test_dataset = Dataset.from_dict({
         "text": test_x,
-        "label": [int(l) for l in test_y]
+        "label": test_y
     })
 
     logger.info(f"Train size: {len(train_dataset)} | Test size: {len(test_dataset)}")
@@ -130,6 +139,20 @@ def train_setfit(
     batch_size: int,
     lr: float
 ) -> SetFitModel:
+    """
+    Train a SetFit model on the given dataset.
+    
+    Args:
+        train_dataset: Training dataset
+        test_dataset: Test dataset for evaluation
+        model_name: Name of the pre-trained model
+        epochs: Number of training epochs
+        batch_size: Batch size for training
+        lr: Learning rate
+        
+    Returns:
+        Trained SetFit model
+    """
 
     model = SetFitModel.from_pretrained(model_name)
 
