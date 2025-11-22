@@ -174,12 +174,21 @@ def train_setfit(
     
     if USE_NEW_API:
         # Use new Trainer API (setfit >= 1.1.0)
-        training_args = TrainingArguments(
-            batch_size=batch_size,
-            num_epochs=epochs,
-            learning_rate=lr,
-            eval_strategy="epoch",
-        )
+        try:
+            # Try with learning_rate parameter (newer versions)
+            training_args = TrainingArguments(
+                batch_size=batch_size,
+                num_epochs=epochs,
+                learning_rate=lr,
+                eval_strategy="epoch",
+            )
+        except TypeError:
+            # Fall back without learning_rate (setfit 1.0.3)
+            training_args = TrainingArguments(
+                batch_size=batch_size,
+                num_epochs=epochs,
+                eval_strategy="epoch",
+            )
 
         trainer = Trainer(
             model=model,
