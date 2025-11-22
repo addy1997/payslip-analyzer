@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Modern SetFit Training Script for Payslip Line Classification
+SetFit Training Script for Payslip Line Classification
 --------------------------------------------------------------
-- Uses new SetFit Trainer API (non-deprecated)
+- Compatible with setfit==1.0.3
 - Ensures labels are clean ints to avoid numpy.bool_ errors
 - Simplified training/evaluation pipeline
 """
@@ -14,6 +14,7 @@ import logging
 from pathlib import Path
 from datetime import datetime
 from typing import List, Tuple, Dict
+import numpy as np
 
 import pandas as pd
 import torch
@@ -21,7 +22,13 @@ from datasets import Dataset
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report
 
-from setfit import SetFitModel, Trainer, TrainingArguments
+from setfit import SetFitModel
+try:
+    from setfit import Trainer, TrainingArguments
+    USE_NEW_API = True
+except ImportError:
+    from setfit import SetFitTrainer
+    USE_NEW_API = False
 
 
 # ----------------------------
@@ -102,24 +109,30 @@ def load_training_data(path: str) -> Tuple[List[str], List[int]]:
 # ============================================================
 
 def create_dataset(texts: List[str], labels: List[int], test_size: float = 0.2):
-    # Ensure all labels are Python native integers
+    # Ensure all labels are Python native integers (not numpy types)
     labels = [int(label) for label in labels]
     
     train_x, test_x, train_y, test_y = train_test_split(
         texts, labels, test_size=test_size, random_state=42, stratify=labels
     )
 
-    # Convert to Python native types to avoid numpy types
+    # CRITICAL: Convert numpy arrays to Python lists with native int types
+    # This prevents the numpy.bool_ error in SetFit's contrastive sampler
+    if isinstance(train_y, np.ndarray):
+        train_y = train_y.tolist()
+    if isinstance(test_y, np.ndarray):
+        test_y = test_y.tolist()
+    
     train_y = [int(label) for label in train_y]
     test_y = [int(label) for label in test_y]
 
     train_dataset = Dataset.from_dict({
-        "text": train_x,
+        "text": list(train_x),
         "label": train_y
     })
 
     test_dataset = Dataset.from_dict({
-        "text": test_x,
+        "text": list(test_x),
         "label": test_y
     })
 
@@ -154,25 +167,44 @@ def train_setfit(
         Trained SetFit model
     """
 
+    logger.info(f"Loading model: {model_name}")
     model = SetFitModel.from_pretrained(model_name)
 
-    training_args = TrainingArguments(
-        batch_size=batch_size,
-        num_epochs=epochs,
-        learning_rate=lr,
-        eval_strategy="epoch",
-    )
+    logger.info(f"Training with: epochs={epochs}, batch_size={batch_size}, lr={lr}")
+    
+    if USE_NEW_API:
+        # Use new Trainer API (setfit >= 1.1.0)
+        training_args = TrainingArguments(
+            batch_size=batch_size,
+            num_epochs=epochs,
+            learning_rate=lr,
+            eval_strategy="epoch",
+        )
 
-    trainer = Trainer(
-        model=model,
-        args=training_args,
-        train_dataset=train_dataset,
-        eval_dataset=test_dataset,
-    )
+        trainer = Trainer(
+            model=model,
+            args=training_args,
+            train_dataset=train_dataset,
+            eval_dataset=test_dataset,
+        )
+    else:
+        # Use old SetFitTrainer API (setfit == 1.0.3)
+        trainer = SetFitTrainer(
+            model=model,
+            train_dataset=train_dataset,
+            eval_dataset=test_dataset,
+            loss_class="CosineSimilarityLoss",
+            metric="accuracy",
+            batch_size=batch_size,
+            num_epochs=epochs,
+            learning_rate=lr,
+            column_mapping={"text": "text", "label": "label"}
+        )
 
     logger.info("Starting training...")
     trainer.train()
 
+    logger.info("Evaluating model...")
     metrics = trainer.evaluate()
     logger.info(f"Eval metrics: {metrics}")
 
