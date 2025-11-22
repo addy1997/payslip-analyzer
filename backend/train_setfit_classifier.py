@@ -22,13 +22,9 @@ from datasets import Dataset
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report
 
-from setfit import SetFitModel
-try:
-    from setfit import Trainer, TrainingArguments
-    USE_NEW_API = True
-except ImportError:
-    from setfit import SetFitTrainer
-    USE_NEW_API = False
+from setfit import SetFitModel, SetFitTrainer
+# Note: setfit 1.0.3 has Trainer/TrainingArguments but they're incomplete
+# We'll use SetFitTrainer for compatibility
 
 
 # ----------------------------
@@ -172,43 +168,18 @@ def train_setfit(
 
     logger.info(f"Training with: epochs={epochs}, batch_size={batch_size}, lr={lr}")
     
-    if USE_NEW_API:
-        # Use new Trainer API (setfit >= 1.1.0)
-        try:
-            # Try with learning_rate parameter (newer versions)
-            training_args = TrainingArguments(
-                batch_size=batch_size,
-                num_epochs=epochs,
-                learning_rate=lr,
-                eval_strategy="epoch",
-            )
-        except TypeError:
-            # Fall back without learning_rate (setfit 1.0.3)
-            training_args = TrainingArguments(
-                batch_size=batch_size,
-                num_epochs=epochs,
-                eval_strategy="epoch",
-            )
-
-        trainer = Trainer(
-            model=model,
-            args=training_args,
-            train_dataset=train_dataset,
-            eval_dataset=test_dataset,
-        )
-    else:
-        # Use old SetFitTrainer API (setfit == 1.0.3)
-        trainer = SetFitTrainer(
-            model=model,
-            train_dataset=train_dataset,
-            eval_dataset=test_dataset,
-            loss_class="CosineSimilarityLoss",
-            metric="accuracy",
-            batch_size=batch_size,
-            num_epochs=epochs,
-            learning_rate=lr,
-            column_mapping={"text": "text", "label": "label"}
-        )
+    # Use SetFitTrainer (compatible with setfit 1.0.3)
+    trainer = SetFitTrainer(
+        model=model,
+        train_dataset=train_dataset,
+        eval_dataset=test_dataset,
+        loss_class="CosineSimilarityLoss",
+        metric="accuracy",
+        batch_size=batch_size,
+        num_epochs=epochs,
+        learning_rate=lr,
+        column_mapping={"text": "text", "label": "label"}
+    )
 
     logger.info("Starting training...")
     trainer.train()
