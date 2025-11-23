@@ -23,6 +23,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report
 
 from setfit import SetFitModel, SetFitTrainer
+from sentence_transformers.losses import CosineSimilarityLoss
 # Note: setfit 1.0.3 has Trainer/TrainingArguments but they're incomplete
 # We'll use SetFitTrainer for compatibility
 
@@ -169,16 +170,16 @@ def train_setfit(
     logger.info(f"Training with: epochs={epochs}, batch_size={batch_size}, lr={lr}")
     
     # Use SetFitTrainer (compatible with setfit 1.0.3)
+    # Pass the actual loss class object, not a string
     trainer = SetFitTrainer(
         model=model,
         train_dataset=train_dataset,
         eval_dataset=test_dataset,
-        loss_class="CosineSimilarityLoss",
+        loss_class=CosineSimilarityLoss,
         metric="accuracy",
         batch_size=batch_size,
         num_epochs=epochs,
-        learning_rate=lr,
-        column_mapping={"text": "text", "label": "label"}
+        learning_rate=lr
     )
 
     logger.info("Starting training...")
