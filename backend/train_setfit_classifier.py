@@ -199,8 +199,8 @@ def train_setfit(
 def evaluate_model(model: SetFitModel, test_dataset: Dataset):
     preds = model.predict(test_dataset["text"])
 
-    true = [INT_TO_LABEL[x] for x in test_dataset["label"]]
-    pred = [INT_TO_LABEL[x] for x in preds]
+    true = [INT_TO_LABEL[int(x)] for x in test_dataset["label"]]
+    pred = [INT_TO_LABEL[int(x)] for x in preds]
 
     report = classification_report(true, pred, digits=3)
     logger.info("\n" + report)
