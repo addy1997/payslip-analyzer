@@ -71,7 +71,7 @@ jobs:
       - name: Push model to Hugging Face Hub
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_MODEL_ID: ${{ github.event.inputs.model_id || 'your-org/payslip-setfit-mini' }}
+          HF_MODEL_ID: ${{ github.event.inputs.model_id || 'MysteryLake/payslip-setfit-mini' }}
         run: |
           python - <<'PY'
           import os
