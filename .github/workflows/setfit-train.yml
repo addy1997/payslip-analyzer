@@ -8,7 +8,7 @@ on:
         required: false
         default: 'backend/data/synthetic_training_data.jsonl'
       model_id:
-        description: 'Hugging Face model repo (e.g., MysterLake/payslip-setfit-mini)'
+        description: 'Hugging Face model repo (e.g., MysteryLake/payslip-setfit-mini)'
         required: false
         default: 'MysterLake/payslip-setfit-mini'
       epochs:
