@@ -10,7 +10,7 @@ on:
       model_id:
         description: 'Hugging Face model repo (e.g., MysteryLake/payslip-setfit-mini)'
         required: false
-        default: 'MysterLake/payslip-setfit-mini'
+        default: 'MysteryLake/payslip-setfit-mini'
       epochs:
         description: 'Training epochs'
         required: false
