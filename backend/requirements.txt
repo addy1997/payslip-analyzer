@@ -24,7 +24,7 @@ reportlab==3.6.1
 pytest==6.2.5
 tenacity==8.0.1
 backoff==2.2.1
-torch==2.2.2
+torch==2.8.0
 setfit==1.0.3
 sentence-transformers==2.2.2
 transformers==4.36.2
