@@ -27,7 +27,7 @@ backoff==2.2.1
 torch==2.2.2
 setfit==1.0.3
 sentence-transformers==2.2.2
-transformers==4.36.2
+transformers==5.0.0rc3
 datasets==2.14.6
 scikit-learn==1.2.2
 pyarrow==12.0.1
